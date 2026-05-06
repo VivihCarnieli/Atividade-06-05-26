@@ -1,0 +1,109 @@
+@import url("https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;700&display=swap");
+
+:root {
+  --cor-de-fundo: #1e1e1e;
+  --verde: #6fff57;
+  --branco: #ffffff;
+  --botao-ativo: #3a375e;
+  --botao-inativo: rgba(58, 55, 94, 0.5);
+}
+
+body {
+  background-color: var(--cor-de-fundo);
+  color: var(--branco);
+  font-family: "Chakra Petch", sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+.conteudo-principal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  max-width: 800px; /* Reduzi um pouco para ficar mais centralizado como no curso */
+  margin: 0 auto;
+  padding: 20px;
+  min-height: 100vh;
+}
+
+.titulo-principal {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 32px;
+}
+
+.titulo-principal span {
+  color: var(--verde);
+}
+
+.botoes {
+  display: flex;
+  flex-direction: column; 
+  width: 100%;
+}
+
+.botao {
+  font-family: "Chakra Petch", sans-serif;
+  background-color: var(--botao-inativo);
+  color: var(--branco);
+  padding: 1em;
+  font-size: 18px;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  transition: 0.3s;
+}
+
+.botao.ativo {
+  background-color: var(--botao-ativo);
+  border-bottom: 4px solid var(--verde);
+}
+
+/* Esconde as abas que não estão ativas */
+.aba-conteudo {
+  display: none; 
+  background-color: var(--botao-ativo);
+  padding: 40px;
+  width: 100%;
+  box-sizing: border-box; /* Garante que o padding não aumente a largura */
+  border-radius: 0 0 20px 20px;
+}
+
+/* Mostra a aba ativa */
+.aba-conteudo.ativo {
+  display: block; 
+}
+
+.aba-conteudo-titulo-principal {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.aba-conteudo-titulo-secundario {
+  font-size: 16px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.contador {
+  font-size: 24px;
+  color: var(--verde);
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+/* --- AJUSTES DESKTOP (TELAS MAIORES) --- */
+@media screen and (min-width: 768px) {
+  .botoes {
+    flex-direction: row;
+  }
+
+  .botao:first-child {
+    border-radius: 20px 0 0 0;
+  }
+
+  .botao:last-child {
+    border-radius: 0 20px 0 0;
+  }
+}
